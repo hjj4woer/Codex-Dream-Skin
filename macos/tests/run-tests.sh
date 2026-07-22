@@ -41,6 +41,16 @@ if ! /usr/bin/grep -F -q 'flag: "wx"' "$ROOT/scripts/write-theme.mjs"; then
   printf 'Theme writes must create randomized temporary files exclusively.\n' >&2
   exit 1
 fi
+if ! /usr/bin/grep -F -q 'install-dock-launcher-macos.sh" --port "$PORT"' \
+  "$ROOT/scripts/install-dream-skin-macos.sh"; then
+  printf 'macOS install must create the Dock/Finder launcher alongside Desktop launchers.\n' >&2
+  exit 1
+fi
+if ! /usr/bin/grep -F -q 'DREAM_SKIN_START_SCRIPT' "$ROOT/scripts/install-dock-launcher-macos.sh" ||
+    ! /usr/bin/grep -F -q 'CFBundleExecutable' "$ROOT/scripts/install-dock-launcher-macos.sh"; then
+  printf 'Dock launcher installer must build a real app executable, not a shell-only bundle.\n' >&2
+  exit 1
+fi
 if /usr/bin/grep -E -q 'Input\.dispatch(KeyEvent|MouseEvent)' "$ROOT/scripts/injector.mjs"; then
   printf 'Screenshot capture must not dispatch renderer input events.\n' >&2
   exit 1
@@ -238,6 +248,23 @@ if [ "${CODEX_DREAM_SKIN_SKIP_SIGNED_RUNTIME_TESTS:-0}" = "1" ]; then
 else
   run_signed_runtime_switch_test
   SWITCH_RUNTIME_RESULT="passed"
+fi
+
+LAUNCHER_HOME="$TMP/launcher-home"
+LAUNCHER_APP="$LAUNCHER_HOME/Applications/Codex.app"
+/usr/bin/env HOME="$LAUNCHER_HOME" NODE="$NODE" \
+  "$ROOT/scripts/install-dock-launcher-macos.sh" \
+  --engine-root "$ROOT" --target "$LAUNCHER_APP" --no-refresh >/dev/null
+[ -x "$LAUNCHER_APP/Contents/MacOS/CodexLauncher" ] || exit 1
+[ -f "$LAUNCHER_APP/Contents/Resources/Codex.icns" ] || exit 1
+/usr/bin/file "$LAUNCHER_APP/Contents/MacOS/CodexLauncher" | /usr/bin/grep -F -q 'Mach-O'
+/usr/bin/plutil -extract CFBundleIdentifier raw -o - "$LAUNCHER_APP/Contents/Info.plist" \
+  | /usr/bin/grep -F -q 'com.local.codex-dream-skin.launcher'
+/usr/bin/plutil -extract CFBundleExecutable raw -o - "$LAUNCHER_APP/Contents/Info.plist" \
+  | /usr/bin/grep -F -q 'CodexLauncher'
+if /usr/bin/grep -R -n -E '^#!' "$LAUNCHER_APP/Contents/MacOS" >/dev/null; then
+  printf 'Dock launcher executable must be a compiled binary, not a shell script.\n' >&2
+  exit 1
 fi
 
 RUNTIME_HOME="$TMP/runtime-home"

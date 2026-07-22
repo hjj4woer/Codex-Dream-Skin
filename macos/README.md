@@ -32,6 +32,10 @@ This project injects through **local loopback CDP**. It does **not** modify the 
 #    Codex Dream Skin - Customize.command
 #    Codex Dream Skin - Verify.command
 #    Codex Dream Skin - Restore.command
+#
+#    The installer also creates ~/Applications/Codex.app, a Dock/Finder launcher
+#    with the Codex icon that starts Codex through Dream Skin. Drag it into Dock
+#    to replace the normal Codex launcher.
 
 # 5) Optional: menu bar (SwiftBar) — apply, pause, import, and switch
 ./Install\ Menu\ Bar.command
