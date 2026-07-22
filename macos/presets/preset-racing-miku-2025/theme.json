@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "preset-racing-miku-2025",
+  "name": "Racing Miku 2025",
+  "brandSubtitle": "CODEX DREAM SKIN",
+  "tagline": "在雨后的赛道上，把灵感调到最高转速。",
+  "projectPrefix": "选择项目 · ",
+  "projectLabel": "◉  选择项目",
+  "statusText": "RACING MIKU ONLINE",
+  "quote": "CLEAR TRACK, FAST IDEAS",
+  "image": "background.jpg",
+  "appearance": "auto",
+  "art": {
+    "focusX": 0.72,
+    "focusY": 0.45,
+    "safeArea": "left",
+    "taskMode": "ambient"
+  },
+  "colors": {
+    "background": "#071826",
+    "panel": "#0d2230",
+    "panelAlt": "#123248",
+    "accent": "#31e6e6",
+    "accentAlt": "#7ff7f2",
+    "secondary": "#8fc7ff",
+    "highlight": "#f02a7e",
+    "text": "#edfaff",
+    "muted": "#9fb6c9",
+    "line": "rgba(49, 230, 230, .32)"
+  },
+  "promoTitle": "Codex Dream Skin",
+  "promoSub": "Racing Miku 2025",
+  "promoUrl": "https://github.com/hjj4woer/Codex-Dream-Skin"
+}
